@@ -47,5 +47,6 @@ $data = mysqli_fetch_assoc($result);
         <textarea id="alamat" name="alamat" rows="4" required><?= htmlspecialchars($data['alamat']) ?></textarea><br><br>
 
         <button type="submit">Simpan Perubahan</button>
+        </form>
 </body>
 </html>
