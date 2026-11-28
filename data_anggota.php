@@ -18,6 +18,24 @@ $jumlah = mysqli_num_rows($hasil);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Anggota</title>
+    <style>
+    table {
+        border-collapse: collapse;
+    }
+
+    table, th, td {
+        border: 1px solid black;
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: left;
+    }
+
+    th {
+        background-color: #ffffff;
+    }
+    </style>
 </head>
 <body>
     <p>Jumlah data : <?php echo $jumlah; ?></p>
@@ -42,10 +60,15 @@ $jumlah = mysqli_num_rows($hasil);
             <td><?php echo htmlspecialchars($baris["jenis_anggota"]);?></td>
             <td><?php echo htmlspecialchars($baris["alamat"]);?></td>
             <td>
-                <a href="detail.php?id=<?php echo (int) $baris["id"]; ?>">Detail</a>
-                <form class="inline" action="hapus.php" method="post"
+
+                <a href="edit_anggota.php?id=<?= $baris["id"]; ?>">
+                    Edit    
+                </a>
+                
+                <form action="hapus_anggota.php" method="post"
+                    style="display:inline;"
                     onsubmit="return confirm('Yakin ingin menghapus data ini?')">
-                    <input type="hidden" name="id" value="<?php echo (int) $baris["id"]; ?>">
+                    <input type="hidden" name="id" value="<?= $baris['id'] ?>">
                     <button type="submit">Hapus</button>   
                 </form>
             </td>
@@ -53,5 +76,7 @@ $jumlah = mysqli_num_rows($hasil);
         <?php } ?>
     </table>
     <?php mysqli_free_result($hasil); ?>
+
+    <button><a href="form_anggota.php">Kembali ke Form</a></button>
 </body>
 </html>
