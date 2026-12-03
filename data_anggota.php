@@ -38,6 +38,7 @@ $jumlah = mysqli_num_rows($hasil);
     </style>
 </head>
 <body>
+    <h2><b>Data Anggota</b></h2>
     <p>Jumlah data : <?php echo $jumlah; ?></p>
     <table>
         <tr>
@@ -76,6 +77,7 @@ $jumlah = mysqli_num_rows($hasil);
         <?php } ?>
     </table>
     <?php mysqli_free_result($hasil); ?>
+    <br>
 
     <button><a href="form_anggota.php">Kembali ke Form</a></button>
 </body>
