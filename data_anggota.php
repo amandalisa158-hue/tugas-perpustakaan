@@ -5,13 +5,13 @@
  -->
  <?php
 require_once "koneksi.php";
+require_once "auth.php";
 
 $sql ="SELECT * FROM anggota ";
 $hasil = mysqli_query($koneksi, $sql);
 $jumlah = mysqli_num_rows($hasil);
 
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -38,7 +38,15 @@ $jumlah = mysqli_num_rows($hasil);
     </style>
 </head>
 <body>
-    <h2><b>Data Anggota</b></h2>
+    <h2>Selamat Datang <?= $_SESSION['nama_lengkap'] ?></h2>
+    <h2>Data Anggota Perpustakaan</h2>
+
+    <button><a href="form_anggota.php">Tambah Anggota</a></button>
+
+    <form action="logout.php" method="POST" style="display:inline;"
+    onsubmit="return confirm('Yakin ingin logout?')">
+        <button type="submit">Logout</button>
+    </form>
     <p>Jumlah data : <?php echo $jumlah; ?></p>
     <table>
         <tr>
@@ -79,6 +87,5 @@ $jumlah = mysqli_num_rows($hasil);
     <?php mysqli_free_result($hasil); ?>
     <br>
 
-    <button><a href="form_anggota.php">Kembali ke Form</a></button>
 </body>
 </html>
